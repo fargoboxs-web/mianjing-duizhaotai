@@ -5,6 +5,12 @@ const zhihu = require('../lib/zhihu');
 const PRESETS = require('../data/presets.json').presets;
 
 // 模式：DATA_MODE=demo 强制示例；否则有 ZHIHU_ACCESS_SECRET 即走实时，没有就走示例。
+function safeErr(e) {
+  return String((e && e.message) || e)
+    .replace(/Bearer\s+\S+/gi, 'Bearer [redacted]')
+    .slice(0, 240);
+}
+
 function mode() {
   if (process.env.DATA_MODE === 'demo') return 'demo';
   return zhihu.secret() ? 'live' : 'demo';
@@ -35,13 +41,13 @@ function matchPreset(p, id) {
 }
 
 async function liveReport(p) {
+  // 未实名账号每日免费搜索额度很低，且并发易触发 30001。每次新查询只调用 1 次知乎搜索。
   const role = p.role || '';
-  const [mj1, mj2, pj] = await Promise.all([
-    zhihu.zhihuSearch(`${p.company} ${role} 面经`),
-    zhihu.zhihuSearch(`${p.company} ${role} 面试 问了什么`),
-    zhihu.zhihuSearch(`在${p.company}工作是什么体验 ${role}`)
-  ]);
-  const r = buildFromLive(p, [...mj1, ...mj2], pj);
+  const items = await zhihu.zhihuSearch(`${p.company} ${role} 面经 工作体验`.trim(), 10);
+  const isMj = it => /面经|面试|笔试|一轮|二面|三面|四面|hr面/.test(`${it.Title || ''} ${it.ContentText || ''}`);
+  const mj = items.filter(isMj);
+  const pj = items.filter(it => !isMj(it));
+  const r = buildFromLive(p, mj.length ? mj : items, pj);
   if (process.env.ZHIHU_USE_ZHIDA !== '0' && zhidaCount < ZHIDA_CAP && r.sources.length >= 2) {
     try {
       zhidaCount++;
@@ -59,7 +65,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const q = req.query || {};
   const m = mode();
-  if (q.status) return res.status(200).send(JSON.stringify({ mode: m, presets: PRESETS.map(p => ({ id: p.id, label: p.label, company: p.company, role: p.role })) }));
+  if (q.status) return res.status(200).send(JSON.stringify({ mode: m, secretLen: zhihu.secret() ? zhihu.secret().length : 0, presets: PRESETS.map(p => ({ id: p.id, label: p.label, company: p.company, role: p.role })) }));
 
   const parsed = parseInput({ company: q.company, role: q.role, jd: q.jd });
   if (!q.preset && !parsed.company) {
@@ -86,7 +92,9 @@ module.exports = async (req, res) => {
     cache.set(key, { t: Date.now(), r });
     return res.status(200).send(JSON.stringify({ ok: true, mode: 'live', cached: false, report: r }));
   } catch (e) {
+    const detail = safeErr(e);
+    console.error('live_search_failed', detail);
     const preset = matchPreset(parsed);
-    return res.status(200).send(JSON.stringify({ ok: !!preset, mode: 'demo', fallback: true, error: '实时检索暂时不可用，已切换到示例数据。', report: preset ? buildFromPreset(preset, parsed) : null, parsed }));
+    return res.status(200).send(JSON.stringify({ ok: !!preset, mode: 'demo', fallback: true, error: '实时检索暂时不可用，已切换到示例数据。', detail, report: preset ? buildFromPreset(preset, parsed) : null, parsed }));
   }
 };
