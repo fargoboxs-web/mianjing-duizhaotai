@@ -5,29 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>面经对照台 · 投之前，先看懂这家公司和这个岗位</title>
 <meta name="description" content="输入公司和岗位或粘贴 JD，把知乎上的面经和公司评价整理成正反对照、带出处的调研简报和面试题清单。">
-<meta name="theme-color" content="#0b5cff">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b5cff'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'>对</text></svg>">
+<meta name="theme-color" content="#1a56db">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231a56db'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'>对</text></svg>">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/"><span class="logo">对</span><span><b>面经对照台</b><small>知乎黑客松 S3 · 知识赛道</small></span></a>
+    <a class="brand" href="/"><span class="logo">对</span><span class="brand-txt"><b>面经对照台</b><small>知乎黑客松 S3 · 知识赛道</small></span></a>
     <span id="modeTag" class="mode-tag">加载中…</span>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <h1>投之前，先看懂<br class="m">这家公司和这个岗位</h1>
-    <p>输入公司和岗位，或直接粘贴一段职位描述。我们把知乎上的面经和公司评价整理成<b>正反对照</b>、<b>带出处的调研简报</b>和<b>面试题清单</b>，每一条都能点回原帖。</p>
+    <h1>投之前，先看懂这家公司和这个岗位</h1>
+    <p>输入公司与岗位，或粘贴一段职位描述。把知乎上的面经和公司评价整理成正反对照、带出处的调研简报和面试题清单。</p>
   </section>
 
-  <div id="demoBanner" class="banner" hidden>
-    <b>示例数据</b>　当前未接入知乎开放平台凭证，下方 4 组示例由人工检索真实知乎公开帖子整理，要点为转述，链接均可点开核对。
-  </div>
+  <div id="demoBanner" class="banner" hidden>当前为示例数据：下面 4 组示例由人工检索真实知乎公开帖整理，要点为转述，链接可点开核对。</div>
 
-  <section class="card form-card">
+  <section class="form-card">
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="cr" role="tab">公司 + 岗位</button>
       <button class="tab" data-tab="jd" role="tab">粘贴 JD</button>
@@ -44,25 +42,25 @@
       </div>
       <button id="go" class="go" type="submit">生成对照报告</button>
     </form>
-    <div class="presets"><span>试试示例：</span><div id="presetBtns"></div></div>
+    <div class="presets"><span>试试</span><div id="presetBtns"></div></div>
   </section>
 
   <div id="status" class="status" hidden></div>
   <div id="out"></div>
 
-  <section class="how card">
+  <section class="how" id="how">
     <h2>它怎么工作</h2>
     <ol>
-      <li><b>解析输入</b>：从公司、岗位或 JD 中识别目标公司、岗位类别和关键词。</li>
-      <li><b>检索知乎</b>：用知乎搜索查这家公司这个岗位的面经和工作体验（实时模式，结果缓存 12 小时，不做批量或高频调用）。</li>
-      <li><b>正反对照</b>：把要点分成正面 / 需留意两栏，并区分<span class="tag fact">事实</span>（流程、题目、时间等可核对的陈述）和<span class="tag op">观点</span>（个人感受与判断）。</li>
-      <li><b>简报与题单</b>：生成带 [序号] 出处的调研简报，抽出面试题；来源不够时直接告诉你，不硬凑结论。</li>
+      <li>从公司、岗位或 JD 中识别目标公司和关键词。</li>
+      <li>在知乎检索该公司该岗位的面经和工作体验（实时结果缓存 12 小时）。</li>
+      <li>整理成正反对照，并区分事实（可核对的陈述）和观点（个人判断）。</li>
+      <li>生成带出处的调研简报和面试题清单；来源不够时直接说明，不硬凑结论。</li>
     </ol>
   </section>
 </main>
 
 <footer class="foot wrap">
-  <p>面经对照台 · 知乎黑客松 S3 参赛作品 · 内容来自知乎公开讨论，观点属于原答主，仅供参考，不构成求职建议。本站不收集、不存储任何个人简历或投递信息。</p>
+  <p>面经对照台 · 知乎黑客松 S3 参赛作品。内容来自知乎公开讨论，观点属于原答主，仅供参考，不构成求职建议。本站不收集、不存储个人简历或投递信息。</p>
 </footer>
 <script src="/app.js"></script>
 </body>
