@@ -125,6 +125,7 @@
     html += '</div>';
     $('#out').innerHTML = html;
     var how = $('#how'); if (how) how.hidden = true;
+      var ban = $('#demoBanner'); if (ban) ban.hidden = true;
   }
 
   $('#form').addEventListener('submit', function (e) {
