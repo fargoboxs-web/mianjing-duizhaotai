@@ -11,7 +11,13 @@
 4. **面试题清单**：每道题都能点回原帖
 5. **来源不足提示**：来源太少、题目只来自一篇面经、没有岗位专属面经时，直接告诉你，不硬凑结论
 
-体验地址：见仓库右侧 About（Vercel 部署）。无需登录。
+**体验地址：https://mianjing-duizhaotai.vercel.app** （无需登录，点示例即可；每个示例有独立链接，如 `/?preset=bytedance-pm`）
+
+| 正反对照表 | 带出处的简报 |
+| --- | --- |
+| ![](docs/screens/01-compare.png) | ![](docs/screens/02-brief.png) |
+| **手机端 · 来源不足提示** | **面试题清单** |
+| ![](docs/screens/03-mobile-thin.png) | ![](docs/screens/04-questions.png) |
 
 ## 数据模式
 
