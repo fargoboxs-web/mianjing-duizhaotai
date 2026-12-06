@@ -1,0 +1,9 @@
+{
+  "name": "mianjing-duizhaotai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "面经对照台：把知乎面经和公司评价整理成正反对照、带出处的调研简报和面试题清单",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "node dev-server.js" }
+}
